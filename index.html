@@ -1,0 +1,1705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LANCERGRID — Corporate Company Profile | 2026</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif']
+          },
+          colors: {
+            obsidian: '#070913',
+            midnight: '#0c1021',
+            slateCard: '#11162d',
+            electric: '#6366f1',
+            cyanGlow: '#22d3ee'
+          },
+          boxShadow: {
+            'glow-indigo': '0 0 40px -10px rgba(99, 102, 241, 0.35)',
+            'glow-cyan': '0 0 36px -12px rgba(34, 211, 238, 0.32)'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #070913;
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+
+    .grid-bg {
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(99, 102, 241, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(34, 211, 238, 0.12) 0%, transparent 45%),
+        linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+    }
+
+    .slide-enter {
+      animation: slideFadeIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes slideFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.992);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0c1021;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334155;
+    }
+
+    @media print {
+      body {
+        background: #070913 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="grid-bg min-h-screen flex flex-col selection:bg-indigo-500 selection:text-white">
+
+  <!-- TOP EXECUTIVE HEADER BAR -->
+  <header class="no-print sticky top-0 z-40 border-b border-slate-800/80 bg-obsidian/85 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Mark -->
+      <div class="flex items-center gap-3">
+        <button type="button" onclick="goToSlide(0)" class="flex items-center gap-2.5 group focus:outline-none">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 via-indigo-600 to-cyan-400 p-[1.5px] shadow-glow-indigo">
+            <div class="w-full h-full rounded-[10px] bg-obsidian flex items-center justify-center font-display font-extrabold text-sm tracking-tight text-white group-hover:text-cyan-300 transition">
+              LG
+            </div>
+          </div>
+          <div class="text-left">
+            <div class="font-display font-extrabold text-sm sm:text-base tracking-wider text-white leading-none">
+              LANCER<span class="text-cyan-400">GRID</span>
+            </div>
+            <div class="text-[10px] tracking-widest uppercase text-slate-400 mt-0.5 hidden sm:block">
+              Corporate Profile 2026
+            </div>
+          </div>
+        </button>
+      </div>
+
+      <!-- Center Slide Indicator & Part Pill -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <span id="currentPartBadge" class="hidden lg:inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-slate-900/90 text-cyan-300 border border-cyan-500/25">
+          PART 01 — COMPANY IDENTITY & TEAM
+        </span>
+        <div class="px-3 py-1 rounded-full bg-slate-900 border border-slate-700/80 text-xs sm:text-sm font-semibold text-slate-200 tabular-nums">
+          <span id="slideNumberDisplay" class="text-cyan-300">01</span>
+          <span class="text-slate-500 mx-1">/</span>
+          <span id="totalSlidesDisplay" class="text-slate-400">20</span>
+        </div>
+      </div>
+
+      <!-- Right Action Controls -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button
+          type="button"
+          id="notesToggleBtn"
+          onclick="toggleNotesPanel()"
+          title="Toggle Speaker & Pitch Notes"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-slate-900/90 hover:bg-indigo-950/70 text-slate-200 border border-slate-700/80 hover:border-indigo-400/50 transition"
+        >
+          <svg class="w-4 h-4 text-cyan-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 8h10M7 12h6m-6 4h10M5 4h14a2 2 0 012 2v12a2 2 0 01-2 2H5a2 2 0 01-2-2V6a2 2 0 012-2z"/>
+          </svg>
+          <span class="hidden sm:inline">Pitch Notes</span>
+        </button>
+
+        <button
+          type="button"
+          id="fullscreenBtn"
+          onclick="toggleFullscreenMode()"
+          title="Toggle Presentation Fullscreen"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-slate-900/90 hover:bg-slate-800 text-slate-200 border border-slate-700/80 hover:border-cyan-400/50 transition"
+        >
+          <svg id="fullscreenIconExpand" class="w-4 h-4 text-indigo-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/>
+          </svg>
+          <span id="fullscreenBtnText" class="hidden md:inline">Present</span>
+        </button>
+
+        <button
+          type="button"
+          id="menuDrawerBtn"
+          onclick="toggleSlideDrawer(true)"
+          title="Open Slide Navigator"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-white shadow-lg shadow-indigo-950/60 transition"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"/>
+          </svg>
+          <span class="hidden sm:inline">Slides</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Deck Progress Bar -->
+    <div class="w-full h-1 bg-slate-900">
+      <div id="progressBar" class="h-full bg-gradient-to-r from-indigo-500 via-cyan-400 to-indigo-400 transition-all duration-300" style="width: 5%;"></div>
+    </div>
+  </header>
+
+  <!-- MAIN PRESENTATION STAGE -->
+  <main class="flex-1 flex flex-col justify-center max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+      <!-- Slide Viewport Card -->
+      <div id="slideViewportWrapper" class="lg:col-span-12 transition-all duration-300">
+        <div
+          id="slideStage"
+          class="relative min-h-[540px] sm:min-h-[600px] rounded-3xl border border-slate-800/90 bg-gradient-to-br from-midnight/95 via-slateCard/90 to-obsidian/95 shadow-2xl overflow-hidden p-6 sm:p-10 lg:p-12 flex flex-col justify-between"
+        >
+          <!-- Subtle Corner Accents -->
+          <div class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-indigo-600/10 blur-3xl"></div>
+          <div class="pointer-events-none absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-cyan-500/10 blur-3xl"></div>
+
+          <!-- Dynamic Slide Body -->
+          <div id="slideContent" class="relative z-10 flex-1 flex flex-col justify-between"></div>
+        </div>
+      </div>
+
+      <!-- Optional Executive Pitch Notes Drawer (Side Panel on Desktop) -->
+      <aside
+        id="notesPanel"
+        class="no-print hidden lg:col-span-4 rounded-3xl border border-indigo-500/25 bg-midnight/95 p-6 flex-col justify-between shadow-xl"
+      >
+        <div>
+          <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-800">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+              <h3 class="font-display font-bold text-sm uppercase tracking-wider text-cyan-300">
+                Executive Pitch Notes
+              </h3>
+            </div>
+            <button type="button" onclick="toggleNotesPanel(false)" class="text-slate-400 hover:text-white text-xs">
+              Close
+            </button>
+          </div>
+          <p id="speakerNoteText" class="text-sm text-slate-300 leading-relaxed"></p>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-slate-800/80">
+          <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold mb-2">
+            Key Takeaway
+          </div>
+          <div id="speakerTakeawayText" class="text-xs text-indigo-200 bg-indigo-950/50 border border-indigo-500/25 rounded-xl p-3 leading-relaxed"></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- BOTTOM NAVIGATION & QUICK PART JUMP BAR -->
+  <footer class="no-print border-t border-slate-800/80 bg-obsidian/90 backdrop-blur-xl py-3 px-4 sm:px-6">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <!-- Prev / Next Controls -->
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          id="prevSlideBtn"
+          onclick="prevSlide()"
+          class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 hover:bg-slate-800 disabled:opacity-40 disabled:pointer-events-none text-slate-200 border border-slate-700/80 transition"
+        >
+          <span>&larr;</span>
+          <span>Previous</span>
+        </button>
+
+        <button
+          type="button"
+          id="nextSlideBtn"
+          onclick="nextSlide()"
+          class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 disabled:opacity-40 disabled:pointer-events-none text-white shadow-md shadow-indigo-950/60 transition"
+        >
+          <span>Next</span>
+          <span>&rarr;</span>
+        </button>
+      </div>
+
+      <!-- Quick Part Jump Pills (Desktop) -->
+      <div id="partQuickNav" class="hidden xl:flex items-center gap-1.5"></div>
+
+      <!-- Keyboard Hint -->
+      <div class="text-[11px] text-slate-400 hidden sm:flex items-center gap-2">
+        <span>Navigate:</span>
+        <kbd class="px-1.5 py-0.5 rounded bg-slate-900 border border-slate-700 text-slate-300 font-mono text-[10px]">&larr;</kbd>
+        <kbd class="px-1.5 py-0.5 rounded bg-slate-900 border border-slate-700 text-slate-300 font-mono text-[10px]">&rarr;</kbd>
+        <span class="text-slate-600">|</span>
+        <kbd class="px-1.5 py-0.5 rounded bg-slate-900 border border-slate-700 text-slate-300 font-mono text-[10px]">N</kbd>
+        <span>Notes</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SLIDE NAVIGATOR DRAWER -->
+  <div id="slideDrawerBackdrop" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm" onclick="toggleSlideDrawer(false)">
+    <div
+      class="fixed right-0 top-0 bottom-0 w-full max-w-md bg-midnight border-l border-slate-800 shadow-2xl flex flex-col"
+      onclick="event.stopPropagation()"
+    >
+      <div class="p-5 border-b border-slate-800 flex items-center justify-between">
+        <div>
+          <h2 id="drawerDeckTitle" class="font-display font-bold text-base text-white">20-Slide Deck Index</h2>
+          <p class="text-xs text-slate-400">Jump directly to any section or slide</p>
+        </div>
+        <button type="button" onclick="toggleSlideDrawer(false)" class="p-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div id="slideIndexList" class="flex-1 overflow-y-auto p-4 space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- Toast / Status Notification Banner -->
+  <div id="toastBanner" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-full bg-slate-900/95 border border-cyan-400/40 text-xs font-medium text-cyan-200 shadow-xl backdrop-blur-md">
+    <span id="toastMessage">Copied to clipboard</span>
+  </div>
+
+  <script>
+    var PORTFOLIO_URL = "https://lancergridportfolio-eight.vercel.app/";
+    var MONGEZ_URL = "https://mongezai.online/";
+    var LINKTREE_URL = "https://linktr.ee/zeyadabdallah01";
+    var currentSlideIndex = 0;
+    var notesVisible = false;
+    var slides = [];
+
+    function goToSlide(index) {
+      if (!slides || !slides.length) return;
+      if (index < 0 || index >= slides.length) return;
+      currentSlideIndex = index;
+      renderSlide(currentSlideIndex);
+      var drawer = document.getElementById("slideDrawerBackdrop");
+      if (drawer && !drawer.classList.contains("hidden")) {
+        toggleSlideDrawer(false);
+      }
+    }
+
+    function nextSlide() {
+      if (slides && currentSlideIndex < slides.length - 1) {
+        goToSlide(currentSlideIndex + 1);
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlideIndex > 0) {
+        goToSlide(currentSlideIndex - 1);
+      }
+    }
+
+    function toggleNotesPanel(forceState) {
+      notesVisible = typeof forceState === "boolean" ? forceState : !notesVisible;
+      var panel = document.getElementById("notesPanel");
+      var stage = document.getElementById("slideViewportWrapper");
+      var btn = document.getElementById("notesToggleBtn");
+
+      if (!panel || !stage || !btn) return;
+
+      if (notesVisible) {
+        panel.classList.remove("hidden");
+        panel.classList.add("flex");
+        stage.classList.remove("lg:col-span-12");
+        stage.classList.add("lg:col-span-8");
+        btn.classList.add("border-cyan-400", "bg-indigo-950/90");
+      } else {
+        panel.classList.add("hidden");
+        panel.classList.remove("flex");
+        stage.classList.remove("lg:col-span-8");
+        stage.classList.add("lg:col-span-12");
+        btn.classList.remove("border-cyan-400", "bg-indigo-950/90");
+      }
+    }
+
+    function toggleSlideDrawer(open) {
+      var backdrop = document.getElementById("slideDrawerBackdrop");
+      if (!backdrop) return;
+      if (open) {
+        buildSlideIndex();
+        backdrop.classList.remove("hidden");
+      } else {
+        backdrop.classList.add("hidden");
+      }
+    }
+
+    function toggleFullscreenMode() {
+      var textEl = document.getElementById("fullscreenBtnText");
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().then(function () {
+          if (textEl) textEl.textContent = "Exit";
+        }).catch(function () {
+          showToast("Fullscreen is restricted by browser preview frame.");
+        });
+      } else {
+        document.exitFullscreen().then(function () {
+          if (textEl) textEl.textContent = "Present";
+        }).catch(function () {});
+      }
+    }
+
+    function showToast(msg) {
+      var banner = document.getElementById("toastBanner");
+      var text = document.getElementById("toastMessage");
+      if (!banner || !text) return;
+      text.textContent = msg;
+      banner.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(function () {
+        banner.classList.add("hidden");
+      }, 2600);
+    }
+
+    function copyToClipboard(value, label) {
+      var tempInput = document.createElement("input");
+      tempInput.value = value;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand("copy");
+        showToast("Copied " + label + ": " + value);
+      } catch (err) {
+        showToast(label + ": " + value);
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    var partsMeta = [
+      { id: "01", label: "Part 01: Identity", start: 0 },
+      { id: "02", label: "Part 02: Services", start: 5 },
+      { id: "03", label: "Part 03: Portfolio", start: 8 },
+      { id: "04", label: "Part 04: Active R&D", start: 11 },
+      { id: "05", label: "Part 05: Growth", start: 13 },
+      { id: "06", label: "Part 06: Universities", start: 17 },
+      { id: "07", label: "Part 07: Connect", start: 19 }
+    ];
+
+    slides = [
+      // 1. COVER
+      {
+        num: "01",
+        part: "PART 01 — COMPANY IDENTITY & TEAM",
+        title: "COVER",
+        note: "Open with confident authority: LancerGrid is an integrated technology and digital solutions company uniting specialized departments under one roof.",
+        takeaway: "LANCERGRID — Think Beyond. Build What's Next. (Company Profile | 2026)",
+        render: function () {
+          return '<div class="flex-1 flex flex-col justify-between py-2">' +
+            '<div class="flex flex-wrap items-center justify-between gap-3">' +
+              '<span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase bg-indigo-500/15 text-indigo-300 border border-indigo-400/30">' +
+                '<span class="w-2 h-2 rounded-full bg-cyan-400"></span>' +
+                'Company Profile | 2026' +
+              '</span>' +
+              '<span class="text-xs font-medium text-slate-400 tracking-wide">Egypt &amp; The Middle East</span>' +
+            '</div>' +
+            '<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center my-auto py-6">' +
+              '<div class="lg:col-span-7 space-y-5">' +
+                '<div class="inline-block px-3 py-1 rounded-lg bg-cyan-500/10 border border-cyan-400/25 text-cyan-300 text-xs font-bold tracking-widest uppercase">' +
+                  'Integrated Technology &amp; Digital Solutions Company' +
+                '</div>' +
+                '<h1 class="font-display font-black text-4xl sm:text-6xl lg:text-7xl tracking-tight text-white leading-[1.05]">' +
+                  'LANCER<span class="bg-gradient-to-r from-indigo-400 via-cyan-300 to-indigo-300 bg-clip-text text-transparent">GRID</span>' +
+                '</h1>' +
+                '<p class="font-display font-bold text-xl sm:text-2xl text-cyan-300 tracking-wide">' +
+                  'THINK BEYOND. BUILD WHAT\'S NEXT.' +
+                '</p>' +
+                '<p class="text-sm sm:text-base text-slate-300 max-w-xl leading-relaxed">' +
+                  'Empowering enterprises, institutions, and ambitious innovators through unified engineering, brand architecture, AI automation, and strategic digital execution.' +
+                '</p>' +
+                '<div class="pt-2 flex flex-wrap items-center gap-3">' +
+                  '<button type="button" onclick="nextSlide()" class="px-5 py-3 rounded-2xl bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-white font-semibold text-sm shadow-glow-indigo transition">' +
+                    'Begin Executive Deck &rarr;' +
+                  '</button>' +
+                  '<a href="' + PORTFOLIO_URL + '" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 hover:border-cyan-400/50 font-semibold text-sm transition">' +
+                    'Explore Live Portfolio &nearr;' +
+                  '</a>' +
+                '</div>' +
+              '</div>' +
+              '<div class="lg:col-span-5 flex justify-center">' +
+                '<div class="relative w-full max-w-sm rounded-3xl bg-gradient-to-b from-slate-900/90 to-obsidian border border-indigo-500/30 p-6 shadow-glow-cyan">' +
+                  '<svg viewBox="0 0 320 280" class="w-full h-auto" fill="none">' +
+                    '<defs>' +
+                      '<linearGradient id="lgCore" x1="0" y1="0" x2="320" y2="280" gradientUnits="userSpaceOnUse">' +
+                        '<stop offset="0%" stop-color="#6366f1"/>' +
+                        '<stop offset="100%" stop-color="#22d3ee"/>' +
+                      '</linearGradient>' +
+                    '</defs>' +
+                    '<circle cx="160" cy="140" r="108" stroke="url(#lgCore)" stroke-opacity="0.25" stroke-width="1.5" stroke-dasharray="6 6"/>' +
+                    '<circle cx="160" cy="140" r="74" stroke="#22d3ee" stroke-opacity="0.35" stroke-width="1.5"/>' +
+                    '<line x1="160" y1="32" x2="160" y2="248" stroke="#6366f1" stroke-opacity="0.2"/>' +
+                    '<line x1="52" y1="140" x2="268" y2="140" stroke="#6366f1" stroke-opacity="0.2"/>' +
+                    '<rect x="118" y="98" width="84" height="84" rx="20" fill="#0c1021" stroke="url(#lgCore)" stroke-width="2.5"/>' +
+                    '<text x="160" y="137" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="22">LG</text>' +
+                    '<text x="160" y="156" text-anchor="middle" fill="#22d3ee" font-family="Inter, sans-serif" font-weight="600" font-size="9" letter-spacing="2">ECOSYSTEM</text>' +
+                    '<circle cx="160" cy="32" r="16" fill="#11162d" stroke="#6366f1" stroke-width="2"/>' +
+                    '<text x="160" y="36" text-anchor="middle" fill="#c7d2fe" font-size="9" font-weight="700">TECH</text>' +
+                    '<circle cx="268" cy="140" r="16" fill="#11162d" stroke="#22d3ee" stroke-width="2"/>' +
+                    '<text x="268" y="144" text-anchor="middle" fill="#a5f3fc" font-size="8" font-weight="700">BRAND</text>' +
+                    '<circle cx="160" cy="248" r="16" fill="#11162d" stroke="#6366f1" stroke-width="2"/>' +
+                    '<text x="160" y="252" text-anchor="middle" fill="#c7d2fe" font-size="9" font-weight="700">AI</text>' +
+                    '<circle cx="52" cy="140" r="16" fill="#11162d" stroke="#22d3ee" stroke-width="2"/>' +
+                    '<text x="52" y="144" text-anchor="middle" fill="#a5f3fc" font-size="8" font-weight="700">BIZ</text>' +
+                  '</svg>' +
+                  '<div class="grid grid-cols-3 gap-2 pt-3 border-t border-slate-800 text-center">' +
+                    '<div><div class="text-lg font-extrabold text-white">5</div><div class="text-[10px] text-slate-400 uppercase">Core Pillars</div></div>' +
+                    '<div><div class="text-lg font-extrabold text-cyan-300">18</div><div class="text-[10px] text-slate-400 uppercase">Specialties</div></div>' +
+                    '<div><div class="text-lg font-extrabold text-indigo-300">90+</div><div class="text-[10px] text-slate-400 uppercase">Team Capacity</div></div>' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="flex flex-wrap items-center justify-between gap-2 pt-4 border-t border-slate-800/80 text-xs text-slate-400">' +
+              '<span>Slide 01 of ' + slides.length + ' &bull; Executive Corporate Profile</span>' +
+              '<span class="text-cyan-300 font-medium">lancergridportfolio-eight.vercel.app</span>' +
+            '</div>' +
+          '</div>';
+        }
+      },
+
+      // 2. WHO WE ARE
+      {
+        num: "02",
+        part: "PART 01 — COMPANY IDENTITY & TEAM",
+        title: "WHO WE ARE",
+        note: "Explain how LancerGrid eliminates vendor fragmentation by integrating 5 major business areas under one coordinated leadership.",
+        takeaway: "Building smarter solutions, stronger brands, and better digital experiences.",
+        render: function () {
+          var pillars = [
+            { num: "01", name: "Technology & Development", desc: "Web platforms, software, mobile apps & AI engineering" },
+            { num: "02", name: "Creative & Branding", desc: "Visual identity, UI/UX design, motion & photography" },
+            { num: "03", name: "Digital Marketing", desc: "Growth campaigns, SEO/SEM, social media & local presence" },
+            { num: "04", name: "Business Solutions", desc: "ERP/CRM systems, data analytics, sales & process automation" },
+            { num: "05", name: "IT Solutions", desc: "Infrastructure support, cloud operations & technical maintenance" }
+          ];
+          var cards = pillars.map(function (p) {
+            return '<div class="rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-cyan-400/40 p-4 transition">' +
+              '<div class="flex items-center justify-between mb-2">' +
+                '<span class="text-xs font-extrabold text-cyan-300">' + p.num + '</span>' +
+                '<span class="w-2 h-2 rounded-full bg-indigo-400"></span>' +
+              '</div>' +
+              '<h3 class="font-display font-bold text-sm sm:text-base text-white">' + p.name + '</h3>' +
+              '<p class="text-xs text-slate-400 mt-1 leading-relaxed">' + p.desc + '</p>' +
+            '</div>';
+          }).join("");
+
+          return '<div class="flex-1 flex flex-col justify-between">' +
+            '<div>' +
+              '<span class="text-xs font-bold uppercase tracking-widest text-cyan-300">Slide 02 &bull; Identity</span>' +
+              '<h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-1">WHO WE ARE</h2>' +
+              '<p class="text-sm sm:text-base text-slate-300 mt-3 max-w-4xl leading-relaxed">' +
+                'LancerGrid is an integrated technology and digital solutions company focused on empowering individuals, businesses, and organizations through innovative digital services. We combine technical expertise, creative thinking, and business-oriented solutions to deliver services that address real challenges and create long-term value.' +
+              '</p>' +
+            '</div>' +
+            '<div class="my-5">' +
+              '<p class="text-xs font-bold uppercase tracking-wider text-indigo-300 mb-3">Our Approach Connects Five Major Business Areas</p>' +
+              '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">' + cards + '</div>' +
+            '</div>' +
+            '<div class="rounded-2xl bg-slate-900/90 border border-cyan-500/30 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">' +
+              '<span class="text-xs font-bold uppercase tracking-wider text-cyan-300">Our Focus</span>' +
+              '<p class="font-display font-bold text-sm sm:text-base text-white">Building smarter solutions, stronger brands, and better digital experiences.</p>' +
+            '</div>' +
+          '</div>';
+        }
+      },
+
+      // 3. OUR STORY
+      {
+        num: "03",
+        part: "PART 01 — COMPANY IDENTITY & TEAM",
+        title: "OUR STORY",
+        note: "Show institutional maturity: LancerGrid grew from an entrepreneurial vision into a scalable, multidisciplinary corporate architecture.",
+        takeaway: "From an Idea to an Integrated Digital Vision.",
+        render: function () {
+          var milestones = [
+            { step: "Stage 01", title: "Entrepreneurial Vision", text: "Established with a clear ambition to unite technology and creativity under one unified vision." },
+            { step: "Stage 02", title: "Multidisciplinary Model", text: "Evolved into a cross-functional structure designed to address diverse enterprise and institutional market needs." },
+            { step: "Stage 03", title: "Collaborative Synergy", text: "Connecting specialized teams because real digital transformation requires strategic coordination beyond isolated tasks." },
+            { step: "Stage 04", title: "Scalable Organization", text: "Building an integrated enterprise with specialized departments, proprietary products, and sustainable governance." }
+          ];
+          var items = milestones.map(function (m) {
+            return '<div class="rounded-2xl bg-slate-900/80 border border-slate-800 p-5 relative">' +
+              '<span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-500/20 text-indigo-300 mb-2">' + m.step + '</span>' +
+              '<h3 class="font-display font-bold text-base text-white mb-1.5">' + m.title + '</h3>' +
+              '<p class="text-xs sm:text-sm text-slate-300 leading-relaxed">' + m.text + '</p>' +
+            '</div>';
+          }).join("");
+
+          return '<div class="flex-1 flex flex-col justify-between">' +
+            '<div>' +
+              '<span class="text-xs font-bold uppercase tracking-widest text-cyan-300">Slide 03 &bull; Evolution</span>' +
+              '<h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-1">OUR STORY</h2>' +
+              '<p class="text-base sm:text-lg font-semibold text-indigo-300 mt-1">Our Story. Our Ambition. Our Journey.</p>' +
+            '</div>' +
+            '<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 my-5">' + items + '</div>' +
+            '<div class="rounded-2xl bg-gradient-to-r from-indigo-600/20 to-cyan-500/20 border border-indigo-400/30 p-4 text-center">' +
+              '<p class="font-display font-bold text-sm sm:text-base text-cyan-200">From an Idea to an Integrated Digital Vision.</p>' +
+            '</div>' +
+          '</div>';
+        }
+      },
+
+      // 4. VISION & MISSION
+      {
+        num: "04",
+        part: "PART 01 — COMPANY IDENTITY & TEAM",
+        title: "VISION & MISSION",
+        note: "Highlight our regional expansion across Egypt and the Middle East alongside proprietary product development.",
+        takeaway: "Six clear strategic objectives guide every partnership and product initiative.",
+        render: function () {
+          var objectives = [
+            "Deliver innovative digital solutions.",
+            "Build long-term client relationships.",
+            "Develop proprietary technology products.",
+            "Expand our presence across Egypt and the Middle East.",
+            "Establish sustainable business partnerships.",
+            "Continuously improve our capabilities and operations."
+          ];
+          var objList = objectives.map(function (o, idx) {
+            return '<div class="flex items-start gap-3 rounded-xl bg-slate-950/70 border border-slate-800/90 p-3">' +
+              '<span class="text-xs font-extrabold text-cyan-300 mt-0.5">0' + (idx + 1) + '</span>' +
+              '<span class="text-xs sm:text-sm text-slate-200">' + o + '</span>' +
+            '</div>';
+          }).join("");
+
+          return '<div class="flex-1 flex flex-col justify-between">' +
+            '<div>' +
+              '<span class="text-xs font-bold uppercase tracking-widest text-cyan-300">Slide 04 &bull; Direction</span>' +
+              '<h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-1">VISION &amp; MISSION</h2>' +
+            '</div>' +
+            '<div class="grid grid-cols-1 lg:grid-cols-12 gap-5 my-5">' +
+              '<div class="lg:col-span-5 flex flex-col gap-4">' +
+                '<div class="flex-1 rounded-3xl bg-gradient-to-br from-indigo-950/90 to-slate-900 border border-indigo-500/30 p-6">' +
+                  '<span class="text-xs font-bold uppercase tracking-wider text-indigo-300">Our Vision</span>' +
+                  '<p class="text-sm sm:text-base text-white font-medium mt-2 leading-relaxed">' +
+                    'To become a leading technology and digital solutions company, contributing to a smarter, more innovative, and digitally connected future.' +
+                  '</p>' +
+                '</div>' +
+                '<div class="flex-1 rounded-3xl bg-gradient-to-br from-cyan-950/60 to-slate-900 border border-cyan-500/30 p-6">' +
+                  '<span class="text-xs font-bold uppercase tracking-wider text-cyan-300">Our Mission</span>' +
+                  '<p class="text-sm sm:text-base text-white font-medium mt-2 leading-relaxed">' +
+                    'To empower individuals and businesses through integrated technological and creative solutions that combine innovation, quality, and strategic thinking.' +
+                  '</p>' +
+                '</div>' +
+              '</div>' +
+              '<div class="lg:col-span-7 rounded-3xl bg-slate-900/80 border border-slate-800 p-6">' +
+                '<span class="text-xs font-bold uppercase tracking-wider text-cyan-300 block mb-3">Our Strategic Objectives</span>' +
+                '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">' + objList + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="text-xs text-slate-400 flex justify-between border-t border-slate-800/80 pt-3">' +
+              '<span>Strategic Alignment &bull; 2026 Corporate Charter</span>' +
+              '<span class="text-indigo-300">Egypt &amp; Middle East Focus</span>' +
+            '</div>' +
+          '</div>';
+        }
+      },
+
+      // 5. LEADERSHIP & ORGANIZATION
+      {
+        num: "05",
+        part: "PART 01 — COMPANY IDENTITY & TEAM",
+        title: "LEADERSHIP & ORGANIZATION",
+        note: "Demonstrate clear governance: 2 Founders, 1 Funding Partner, 1 HR Representative, and 18 Specialized Departments.",
+        takeaway: "Leadership. Coordination. Execution.",
+        render: function () {
+          return '<div class="flex-1 flex flex-col justify-between">' +
+            '<div>' +
+              '<span class="text-xs font-bold uppercase tracking-widest text-cyan-300">Slide 05 &bull; Governance Structure</span>' +
+              '<h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-1">LEADERSHIP &amp; ORGANIZATION</h2>' +
+              '<p class="text-sm sm:text-base text-slate-300 mt-2 max-w-3xl">' +
+                'LancerGrid follows a multidisciplinary organizational approach that connects leadership, financial support, human resources, and specialized teams.' +
+              '</p>' +
+            '</div>' +
+            '<div class="my-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">' +
+              '<div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">' +
+                '<div class="rounded-2xl bg-indigo-950/60 border border-indigo-400/35 p-5">' +
+                  '<div class="text-2xl font-display font-black text-white">2 Founders</div>' +
+                  '<div class="text-xs font-bold uppercase tracking-wider text-indigo-300 mt-1">Founding Team</div>' +
+                  '<p class="text-xs text-slate-300 mt-2">Executive strategy, cross-departmental alignment, product vision, and institutional partnerships.</p>' +
+                '</div>' +
+                '<div class="rounded-2xl bg-cyan-950/40 border border-cyan-400/35 p-5">' +
+                  '<div class="text-2xl font-display font-black text-white">1 Partner</div>' +
+                  '<div class="text-xs font-bold uppercase tracking-wider text-cyan-300 mt-1">Financial Support</div>' +
+                  '<p class="text-xs text-slate-300 mt-2">Funding backing, capital allocation, sustainable expansion, and commercial governance.</p>' +
+                '</div>' +
+                '<div class="rounded-2xl bg-slate-900/90 border border-slate-700 p-5">' +
+                  '<div class="text-2xl font-display font-black text-white">1 HR Lead</div>' +
+                  '<div class="text-xs font-bold uppercase tracking-wider text-indigo-300 mt-1">Human Resources</div>' +
+                  '<p class="text-xs text-slate-300 mt-2">Talent acquisition, team performance management, university recruitment, and culture.</p>' +
+                '</div>' +
+                '<div class="rounded-2xl bg-slate-900/90 border border-slate-700 p-5">' +
+                  '<div class="text-2xl font-display font-black text-cyan-300">18 Fields</div>' +
+                  '<div class="text-xs font-bold uppercase tracking-wider text-cyan-300 mt-1">Specialized Departments</div>' +
+                  '<p class="text-xs text-slate-300 mt-2">Dedicated domain specialists operating in synchronized cross-functional pods.</p>' +
+                '</div>' +
+              '</div>' +
+              '<div class="lg:col-span-5 rounded-3xl bg-slate-900/80 border border-slate-800 p-5">' +
+                '<svg viewBox="0 0 320 220" class="w-full h-auto" fill="none">' +
+                  '<rect x="95" y="12" width="130" height="36" rx="10" fill="#1e1b4b" stroke="#6366f1" stroke-width="2"/>' +
+                  '<text x="160" y="34" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">Founding Team (2)</text>' +
+                  '<line x1="160" y1="48" x2="160" y2="78" stroke="#6366f1" stroke-width="2"/>' +
+                  '<line x1="75" y1="78" x2="245" y2="78" stroke="#22d3ee" stroke-width="2"/>' +
+                  '<line x1="75" y1="78" x2="75" y2="95" stroke="#22d3ee" stroke-width="2"/>' +
+                  '<line x1="245" y1="78" x2="245" y2="95" stroke="#22d3ee" stroke-width="2"/>' +
+                  '<rect x="15" y="95" width="120" height="36" rx="10" fill="#0f172a" stroke="#22d3ee" stroke-width="1.8"/>' +
+                  '<text x="75" y="117" text-anchor="middle" fill="#a5f3fc" font-size="10" font-weight="700">Funding Partner (1)</text>' +
+                  '<rect x="185" y="95" width="120" height="36" rx="10" fill="#0f172a" stroke="#22d3ee" stroke-width="1.8"/>' +
+                  '<text x="245" y="117" text-anchor="middle" fill="#a5f3fc" font-size="10" font-weight="700">HR Representative (1)</text>' +
+                  '<line x1="160" y1="78" x2="160" y2="156" stroke="#6366f1" stroke-width="2"/>' +
+                  '<rect x="45" y="156" width="230" height="44" rx="12" fill="#11162d" stroke="#818cf8" stroke-width="2"/>' +
+                  '<text x="160" y="182" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="800">18 Specialized Departments</text>' +
+                '</svg>' +
+              '</div>' +
+            '</div>' +
+            '<div class="rounded-2xl bg-slate-900 border border-indigo-500/30 p-4 text-center">' +
+              '<span class="font-display font-bold text-sm sm:text-base text-white">Leadership. Coordination. Execution.</span>' +
+            '</div>' +
+          '</div>';
+        }
+      },
+
+      // 6. OUR SPECIALIZED FIELDS
+      {
+        num: "06",
+        part: "PART 02 — SERVICES & COMPETITIVE ADVANTAGES",
+        title: "OUR SPECIALIZED FIELDS",
+        note: "Core Technology & Creative specialized departments powering LancerGrid's integrated ecosystem.",
+        takeaway: "Specialized Expertise. Connected Capabilities.",
+        render: function () {
+          var techFields = [
+            { num: "01", name: "Web Development", sub: "Full-Stack, SaaS, E-commerce, APIs & Technical SEO" },
+            { num: "02", name: "Software Development", sub: "Enterprise Desktop, ERP, CRM, POS & Custom Systems" },
+            { num: "03", name: "Mobile App Development", sub: "iOS, Android, Flutter, React Native & Native Apps" },
+            { num: "04", name: "AI Automation & Solutions", sub: "AI Agents, RAG, WhatsApp Bots, n8n & Workflow Automation" },
+            { num: "05", name: "Technical Support & Maintenance", sub: "IT Help Desk, Cloud/Server Support & System Security" }
+          ];
+          var creativeFields = [
+            { num: "06", name: "Design Department", sub: "Brand Identity, UI/UX, Packaging, 3D & Design Systems" },
+            { num: "07", name: "Video & Motion", sub: "Motion Graphics, 2D/3D Animation, Reels, VFX & Corporate Film" },
+            { num: "08", name: "Photography", sub: "Event Coverage, Corporate, Product, Architectural & Studio" },
+            { num: "09", name: "Voice & Audio Services", sub: "Arabic/English Voice Over, Dubbing, Podcast & Sound Design" }
+          ];
+          var renderGroup = function (arr, badgeClass) {
+            return arr.map(function (f) {
+              return '<div class="flex items-start gap-3 rounded-xl bg-slate-950/75 border border-slate-800 p-3">' +
+                '<span class="px-2 py-0.5 rounded-md text-xs font-extrabold ' + badgeClass + '">' + f.num + '</span>' +
+                '<div>' +
+                  '<div class="font-display font-bold text-sm text-white">' + f.name + '</div>' +
+                  '<div class="text-[11px] text-slate-400 mt-0.5">' + f.sub + '</div>' +
+                '</div>' +
+              '</div>';
+            }).join("");
+          };
+
+          return '<div class="flex-1 flex flex-col justify-between">' +
+            '<div>' +
+              '<span class="text-xs font-bold uppercase tracking-widest text-cyan-300">Slide 06 &bull; Department Matrix</span>' +
+              '<h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-1">OUR SPECIALIZED FIELDS</h2>' +
+              '<p class="text-sm text-indigo-300 font-semibold mt-1">Specialized Expertise. Connected Capabilities.</p>' +
+            '</div>' +
+            '<div class="grid grid-cols-1 lg:grid-cols-2 gap-5 my-4">' +
+              '<div class="rounded-3xl bg-slate-900/80 border border-indigo-500/25 p-5">' +
+                '<h3 class="font-display font-bold text-base text-indigo-300 mb-3 flex items-center justify-between">' +
+                  '<span>Technology &amp; Development</span>' +
+                  '<span class="text-xs text-slate-400">Core Tech Pillars</span>' +
+                '</h3>' +
+                '<div class="space-y-2.5">' + renderGroup(techFields, "bg-indigo-500/20 text-indigo-300") + '</div>' +
+              '</div>' +
+              '<div class="rounded-3xl bg-slate-900/80 border border-cyan-500/25 p-5">' +
+                '<h3 class="font-display font-bold text-base text-cyan-300 mb-3 flex items-center justify-between">' +
+                  '<span>Creative &amp; Branding</span>' +
+                  '<span class="text-xs text-slate-400">Core Creative Pillars</span>' +
+                '</h3>' +
+                '<div class="space-y-2.5">' + renderGroup(creativeFields, "bg-cyan-500/20 text-cyan-300") + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="text-xs text-slate-400 text-center border-t border-slate-800/80 pt-3">' +
+              'Each field contributes specific capabilities to our broader business ecosystem.' +
+            '</div>' +
+          '</div>';
+        }
+      },
+
+      // 7. WHY LANCERGRID?
+      {
+        num: "07",
+        part: "PART 02 — SERVICES & COMPETITIVE ADVANTAGES",
+        title: "WHY LANCERGRID?",
+        note: "Summarize our six competitive advantages for corporate procurement teams and university boards.",
+        takeaway: "Six structural differentiators make LancerGrid built for scale and reliability.",
+        render: function () {
+          var diffs = [
+            { title: "Multidisciplinary Structure", desc: "Multiple specialized fields working within one organization." },
+            { title: "Integrated Service Delivery", desc: "Connecting technology, creativity, marketing, and business solutions." },
+            { title: "Innovation-Driven Mindset", desc: "Exploring new technologies and developing our own digital products." },
+            { title: "Client-Focused Approach", desc: "Understanding each client's requirements before proposing solutions." },
+            { title: "Scalable Business Model", desc: "Building an organizational structure designed to support future growth." },
+            { title: "Continuous Development", desc: "Improving our knowledge, capabilities, and working methods." }
+          ];
+          var cards = diffs.map(function (d, i) {
+            return '<div class="rounded-2xl bg-slate-900/85 border border-slate-800 hover:border-indigo-400/50 p-5 transition">' +
+              '<div class="text-xs font-extrabold text-indigo-300 mb-1.5">ADVANTAGE 0' + (i + 1) + '</div>' +
+              '<h3 class="font-display font-bold text-base sm:text-lg text-white">' + d.title + '</h3>' +
+              '<p class="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed">' + d.desc + '</p>' +
+            '</div>';
+          }).join("");
+
+          return '<div class="flex-1 flex flex-col justify-between">' +
+            '<div>' +
+              '<span class="text-xs font-bold uppercase tracking-widest text-cyan-300">Slide 07 &bull; Competitive Edge</span>' +
+              '<h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-1">WHY LANCERGRID?</h2>' +
+              '<p class="text-sm sm:text-base text-indigo-300 font-semibold mt-1">What Makes Us Different?</p>' +
+            '</div>' +
+            '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 my-5">' + cards + '</div>' +
+            '<div class="text-xs text-slate-400 flex justify-between border-t border-slate-800/80 pt-3">' +
+              '<span>Enterprise Readiness &amp; Academic Partnership Value</span>' +
+              '<span class="text-cyan-300">LancerGrid Advantage</span>' +
+            '</div>' +
+          '</div>';
+        }
+      },
+
+      // 8. OUR WORKFLOW
+      {
+        num: "08",
+        part: "PART 02 — SERVICES & COMPETITIVE ADVANTAGES",
+        title: "OUR WORKFLOW",
+        note: "Enterprise clients want predictable delivery milestones and QA gates. Highlight all 5 phases.",
+        takeaway: "Clear Process. Coordinated Teams. Defined Deliverables.",
+        render: function () {
+          var phases = [
+            { num: "01", title: "Discovery & Understanding", desc: "We begin by understanding the client's needs, objectives, and challenges." },
+            { num: "02", title: "Planning & Strategy", desc: "We define the project scope, identify requirements, and develop an appropriate strategy." },
+            { num: "03", title: "Design & Development", desc: "Our specialized teams work together to transform the approved plan into a practical solution." },
+            { num: "04", title: "Testing & Quality Assurance", desc: "We review, test, and evaluate the deliverables to ensure they meet the agreed requirements." },
+            { num: "05", title: "Delivery & Support", desc: "We deliver the final project and provide support according to the agreed scope." }
+          ];
+          var cards = phases.map(function (p) {
+            return '<div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-4 flex flex-col justify-between">' +
+              '<div>' +
+                '<div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500/25 to-cyan-500/25 border border-cyan-400/30 flex items-center justify-center font-display font-extrabold text-xs text-cyan-300 mb-3">' + p.num + '</div>' +
+                '<h3 class="font-display font-bold text-sm sm:text-base text-white">' + p.title + '</h3>' +
+                '<p class="text-xs text-slate-300 mt-2 leading-relaxed">' + p.desc + '</p>' +
+              '</div>' +
+            '</div>';
+          }).join("");
+
+          return '<div class="flex-1 flex flex-col justify-between">' +
+            '<div>' +
+              '<span class="text-xs font-bold uppercase tracking-widest text-cyan-300">Slide 08 &bull; Delivery Methodology</span>' +
+              '<h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-1">OUR WORKFLOW</h2>' +
+              '<p class="text-sm sm:text-base text-indigo-300 font-semibold mt-1">From Understanding to Delivery</p>' +
+            '</div>' +
+            '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 my-6">' + cards + '</div>' +
+            '<div class="rounded-2xl bg-slate-900 border border-indigo-500/30 p-4 text-center">' +
+              '<span class="font-display font-bold text-sm sm:text-base text-white">Clear Process. Coordinated Teams. Defined Deliverables.</span>' +
+            '</div>' +
+          '</div>';
+        }
+      },
+
+      // 9. OUR PORTFOLIO
+      {
+        num: "09",
+        part: "PART 03 — PORTFOLIO & CASE STUDIES",
+        title: "OUR PORTFOLIO",
+        note: "Each project links directly to its live production deployment so decision-makers can inspect real delivered work.",
+        takeaway: "Selected Works. Real Capabilities. Continuous Innovation.",
+        render: function () {
+          var projects = [
+            { name: "Mongez AI", cat: "AI Data Analytics & Decision Platform", tag: "AI / SaaS", url: "https://mongezai.online/" },
+            { name: "Scholar Template", cat: "Academic & Educational Web Platform", tag: "EdTech / Web", url: "https://doaaashraf210.github.io/Scholar-Template/" },
+            { name: "Doob Template", cat: "Corporate & Agency Digital Experience", tag: "UI/UX & Web", url: "https://doaaashraf210.github.io/Doob-Template/" },
+            { name: "Finexa", cat: "Financial & SaaS Digital Solution", tag: "FinTech / SaaS", url: "https://sass-pearl.vercel.app/" },
+            { name: "VivaDeco", cat: "Architectural & Lifestyle Brand Showcase", tag: "Brand & Web", url: "https://islam25x.github.io/VivaDeco/" },
+            { name: "TheHomeless.org", cat: "Non-Profit Impact & Community Portal", tag: "Social Impact", url: "https://homeless-lovat.vercel.app/" }
+          ];
+          var cards = projects.map(function (p) {
+            return '<a href="' + p.url + '" target="_blank" rel="noopener noreferrer" class="group rounded-2xl bg-slate-900/90 border border-slate-800 hover:border-cyan-400/60 p-4 flex flex-col justify-between transition">' +
+              '<div>' +
+                '<div class="flex items-center justify-between gap-2 mb-2">' +
+                  '<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-indigo-500/20 text-indigo-300">' + p.tag + '</span>' +
+                  '<span class="text-[11px] font-semibold text-cyan-300 group-hover:underline">Live Site &nearr;</span>' +
+                '</div>' +
+                '<h3 class="font-display font-bold text-base text-white group-hover:text-cyan-200 transition">' + p.name + '</h3>' +
+                '<p class="text-xs text-slate-400 mt-1">' + p.cat + '</p>' +
+                '<p class="text-[10px] text-slate-500 truncate mt-2 font-mono">' + p.url.replace(/^https?:\/\//, '') + '</p>' +
+              '</div>' +
+            '</a>';
+          }).join("");
+
+          return '<div class="flex-1 flex flex-col justify-between">' +
+            '<div class="flex flex-wrap items-end justify-between gap-3">' +
+              '<div>' +
+                '<span class="text-xs font-bold uppercase tracking-widest text-cyan-300">Slide 09 &bull; Delivered Works</span>' +
+                '<h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-1">OUR PORTFOLIO</h2>' +
+                '<p class="text-sm text-indigo-300 font-semibold mt-1">Ideas Turned Into Digital Experiences (Direct Live Links)</p>' +
+              '</div>' +
+              '<a href="' + PORTFOLIO_URL + '" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-cyan-500/15 border border-cyan-400/40 text-cyan-200 text-xs font-bold hover:bg-cyan-500/25 transition">' +
+                'All Projects Hub &nearr;' +
+              '</a>' +
+            '</div>' +
+            '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 my-4">' + cards + '</div>' +
+            '<div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2 border-t border-slate-800/80">' +
+              '<div class="rounded-xl bg-slate-950/80 border border-slate-800 p-3 text-xs text-slate-300">' +
+                '&ldquo;They understood the brief from the first call, and we never had to explain it twice after handover.&rdquo; <span class="text-cyan-300 font-semibold">&mdash; Founder, Restaurant Business</span>' +
+              '</div>' +
+              '<div class="rounded-xl bg-slate-950/80 border border-slate-800 p-3 text-xs text-slate-300">' +
+                '&ldquo;What\'s different is they ask &lsquo;why&rsquo; before they design anything, not just execute what you say.&rdquo; <span class="text-indigo-300 font-semibold">&mdash; Founder, E-Commerce Startup</span>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+        }
+      },
+
+      // 10. PROJECT CASE STUDY 01 — MONGEZ AI
+      {
+        num: "10",
+        part: "PART 03 — PORTFOLIO & CASE STUDIES",
+        title: "PROJECT CASE STUDY 01 — MONGEZ AI",
+        note: "Showcases the actual Mongez AI platform (mongezai.online) — turning raw business spreadsheets into clear bilingual Arabic/English executive decisions.",
+        takeaway: "Mongez AI (mongezai.online) — From Raw Business Data to Actionable Decisions.",
+        render: function () {
+          var highlights = [
+            { num: "01", label: "The Challenge", text: "SMEs and decision-makers struggle to turn raw CSV/Excel sales figures into clear profit margins and product revenue insights." },
+            { num: "02", label: "Our Strategy & Execution", text: "Engineered a bilingual (Arabic/English) AI analytics SaaS platform featuring instant sales performance cards, product revenue charts, and zero-training data privacy." },
+            { num: "03", label: "Final Delivery & Outcome", text: "Live production platform at mongezai.online enabling instant free analysis up to 500 rows with interactive executive reports." }
+          ];
+          var cards = highlights.map(function (s) {
+            return '<div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-3.5">' +
+              '<span class="text-[11px] font-extrabold text-cyan-300">' + s.num + ' &bull; ' + s.label + '</span>' +
+              '<p class="text-xs text-slate-300 mt-1 leading-relaxed">' + s.text + '</p>' +
+            '</div>';
+          }).join("");
+
+          return '<div class="flex-1 flex flex-col justify-between">' +
+            '<div class="flex flex-wrap items-center justify-between gap-3">' +
+              '<div>' +
+                '<span class="text-xs font-bold uppercase tracking-widest text-cyan-300">Slide 10 &bull; Case Study 01</span>' +
+                '<h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white mt-1">MONGEZ AI <span class="text-teal-300 text-xl sm:text-2xl font-bold">(منجز)</span></h2>' +
+                '<p class="text-xs sm:text-sm text-indigo-300 font-semibold mt-0.5">Category: AI Data Analytics &amp; SaaS Web Platform &bull; From Data to Decision</p>' +
+              '</div>' +
+              '<a href="' + MONGEZ_URL + '" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-teal-500/20 border border-teal-400/50 text-teal-200 text-xs font-bold hover:bg-teal-500/30 transition">' +
+                'Visit mongezai.online &nearr;' +
+              '</a>' +
+            '</div>' +
+            '<div class="grid grid-cols-1 lg:grid-cols-12 gap-4 my-3.5 items-stretch">' +
+              '<div class="lg:col-span-7 rounded-2xl bg-[#f8fafc] text-slate-900 border-2 border-teal-500/40 overflow-hidden shadow-xl flex flex-col justify-between">' +
+                '<div class="bg-white border-b border-slate-200 px-4 py-2.5 flex items-center justify-between text-[11px]">' +
+                  '<div class="flex items-center gap-1.5">' +
+                    '<span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>' +
+                    '<span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>' +
+                    '<span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>' +
+                    '<span class="ml-2 font-mono text-[10px] text-slate-500 bg-slate-100 px-2 py-0.5 rounded">https://mongezai.online/</span>' +
+                  '</div>' +
+                  '<div class="flex items-center gap-1.5 font-bold text-teal-800">' +
+                    '<span class="px-1.5 py-0.5 rounded bg-teal-800 text-white text-[10px]">M</span>' +
+                    '<span>منجز | MONGEZ AI</span>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-12 gap-4 items-center bg-gradient-to-br from-white via-slate-50 to-teal-50/50 flex-1">' +
+                  '<div class="sm:col-span-6 rounded-xl bg-white border border-slate-200 shadow-sm p-3 space-y-2.5">' +
+                    '<div class="flex items-center justify-between border-b border-slate-100 pb-1.5">' +
+                      '<span class="text-[10px] font-bold text-teal-700 bg-teal-50 px-2 py-0.5 rounded">بيانات تجريبية</span>' +
+                      '<span class="text-[11px] font-extrabold text-slate-800">نظرة على أداء المبيعات</span>' +
+                    '</div>' +
+                    '<div class="grid grid-cols-2 gap-2 text-right">' +
+                      '<div class="rounded-lg border border-slate-200 p-2">' +
+                        '<div class="text-[9px] text-slate-500">هامش الربح المسجل</div>' +
+                        '<div class="text-sm font-black text-slate-900">33.69%</div>' +
+                      '</div>' +
+                      '<div class="rounded-lg bg-teal-50/80 border border-teal-200 p-2">' +
+                        '<div class="text-[9px] text-teal-800">الإيراد المسجل</div>' +
+                        '<div class="text-sm font-black text-teal-900">672,100</div>' +
+                      '</div>' +
+                    '</div>' +
+                    '<div class="rounded-lg border border-slate-100 p-2">' +
+                      '<div class="text-[9px] font-bold text-slate-600 text-right mb-1.5">الإيراد حسب المنتج</div>' +
+                      '<div class="flex items-end justify-around h-14 pt-2 border-b border-slate-200">' +
+                        '<div class="flex flex-col items-center"><div class="w-5 h-10 rounded-t bg-teal-700"></div><span class="text-[8px] text-slate-500 mt-0.5">Nova</span></div>' +
+                        '<div class="flex flex-col items-center"><div class="w-5 h-8 rounded-t bg-amber-600"></div><span class="text-[8px] text-slate-500 mt-0.5">Orbit</span></div>' +
+                        '<div class="flex flex-col items-center"><div class="w-5 h-6 rounded-t bg-purple-600"></div><span class="text-[8px] text-slate-500 mt-0.5">Atlas</span></div>' +
+                      '</div>' +
+                    '</div>' +
+                  '</div>' +
+                  '<div class="sm:col-span-6 text-right space-y-2.5">' +
+                    '<span class="inline-block text-[10px] font-bold text-teal-700 bg-teal-100/70 px-2.5 py-0.5 rounded-full">&bull; من البيانات إلى القرار</span>' +
+                    '<h3 class="font-display font-black text-xl sm:text-2xl text-teal-900 leading-tight">بياناتك كثيرة.<br/>قرارك أوضح.</h3>' +
+                    '<p class="text-[11px] text-slate-600 leading-relaxed">حوّل أرقام نشاطك إلى تقرير يوضح خطواتك التالية مع حماية كاملة لخصوصية ملفاتك.</p>' +
+                    '<div class="flex flex-wrap justify-end gap-1.5 pt-1">' +
+                      '<span class="px-2.5 py-1 rounded-lg bg-teal-800 text-white text-[10px] font-bold">ابدأ مجاناً &ndash; حتى 500 صف</span>' +
+                      '<span class="px-2.5 py-1 rounded-lg border border-slate-300 text-slate-700 text-[10px] font-semibold">تقرير تجريبي</span>' +
+                    '</div>' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="lg:col-span-5 flex flex-col justify-between gap-2.5">' + cards + '</div>' +
+            '</div>' +
+            '<div class="rounded-2xl bg-slate-900 border border-slate-800 p-3 text-xs text-slate-300 flex flex-wrap items-center justify-between gap-2">' +
+              '<span>Live Production Platform &bull; Bilingual Arabic &amp; English AI Analytics</span>' +
+              '<a href="' + MONGEZ_URL + '" target="_blank" rel="noopener noreferrer" class="text-teal-300 font-semibold hover:underline">https://mongezai.online/ &nearr;</a>' +
+            '</div>' +
+          '</div>';
+        }
+      },
+
+      // 11. PROJECT CASE STUDY 02 — UI & UX DESIGN SHOWCASE
+      {
+        num: "11",
+        part: "PART 03 — PORTFOLIO & CASE STUDIES",
+        title: "PROJECT CASE STUDY 02 — UI/UX EXPERIENCE DESIGN",
+        note: "Dedicated UI/UX Design Case Study highlighting user research, wireframing, design systems, and interactive mobile/web interface craft (visual showcase only, no external link).",
+        takeaway: "Human-Centered UI/UX Architecture — Designed for Clarity, Accessibility & Engagement.",
+        render: function () {
+          var uxSteps = [
+            { step: "01. UX Research & User Flows", text: "Mapped end-to-end user journeys, information architecture, and frictionless onboarding flows." },
+            { step: "02. Design System & Tokens", text: "Built a scalable Figma component library with unified typography, color hierarchy, and responsive grids." },
+            { step: "03. Interactive Prototyping & UI", text: "Crafted high-contrast, mobile-first dark & light interfaces validated through usability testing." }
+          ];
+          var stepCards = uxSteps.map(function (u) {
+            return '<div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-3.5">' +
+              '<div class="text-xs font-extrabold text-cyan-300">' + u.step + '</div>' +
+              '<p class="text-xs text-slate-300 mt-1 leading-relaxed">' + u.text + '</p>' +
+            '</div>';
+          }).join("");
+
+          return '<div class="flex-1 flex flex-col justify-between">' +
+            '<div>' +
+              '<span class="text-xs font-bold uppercase tracking-widest text-cyan-300">Slide 11 &bull; Case Study 02 (UI/UX Design)</span>' +
+              '<h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white mt-1">SMART DIGITAL ECOSYSTEM &mdash; UI/UX CASE STUDY</h2>' +
+              '<p class="text-xs sm:text-sm text-indigo-300 font-semibold mt-0.5">Category: UI/UX Product Design &amp; Design Systems &bull; Concept-to-Prototype Visual Showcase</p>' +
+            '</div>' +
+            '<div class="grid grid-cols-1 lg:grid-cols-12 gap-4 my-3.5 items-stretch">' +
+              '<div class="lg:col-span-7 rounded-3xl bg-gradient-to-br from-indigo-950/90 via-slate-900 to-cyan-950/70 border border-indigo-400/35 p-4 sm:p-5 flex flex-col justify-between shadow-glow-indigo">' +
+                '<div class="flex items-center justify-between text-[11px] text-slate-300 border-b border-slate-800 pb-2.5">' +
+                  '<span class="font-bold text-cyan-300">UI/UX Design System &amp; Mobile/Web Screens</span>' +
+                  '<span class="px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-200 text-[10px] font-semibold">Figma Prototype</span>' +
+                '</div>' +
+                '<div class="grid grid-cols-12 gap-3 my-3 items-center">' +
+                  '<div class="col-span-5 rounded-2xl bg-obsidian border border-slate-700/90 p-3 shadow-lg">' +
+                    '<div class="w-8 h-1 bg-slate-700 rounded-full mx-auto mb-2.5"></div>' +
+                    '<div class="text-[10px] text-cyan-300 font-bold">Mobile Experience</div>' +
+                    '<div class="text-xs font-extrabold text-white mt-0.5">Student &amp; Client Hub</div>' +
+                    '<div class="mt-2.5 space-y-1.5">' +
+                      '<div class="rounded-lg bg-indigo-600/25 border border-indigo-400/30 p-2">' +
+                        '<div class="text-[9px] text-indigo-200">Active Progress</div>' +
+                        '<div class="w-full h-1.5 bg-slate-800 rounded-full mt-1"><div class="w-4/5 h-full bg-cyan-400 rounded-full"></div></div>' +
+                      '</div>' +
+                      '<div class="grid grid-cols-2 gap-1.5">' +
+                        '<div class="rounded-lg bg-slate-900 border border-slate-800 p-1.5 text-center"><div class="text-xs font-bold text-white">24</div><div class="text-[8px] text-slate-400">Modules</div></div>' +
+                        '<div class="rounded-lg bg-slate-900 border border-slate-800 p-1.5 text-center"><div class="text-xs font-bold text-cyan-300">98%</div><div class="text-[8px] text-slate-400">UX Score</div></div>' +
+                      '</div>' +
+                    '</div>' +
+                  '</div>' +
+                  '<div class="col-span-7 rounded-2xl bg-obsidian/95 border border-slate-700/90 p-3.5 space-y-2.5">' +
+                    '<div class="flex items-center justify-between">' +
+                      '<span class="text-[10px] font-bold uppercase tracking-wider text-indigo-300">Design Tokens &amp; Dashboard UI</span>' +
+                      '<div class="flex gap-1">' +
+                        '<span class="w-3 h-3 rounded-full bg-indigo-500"></span>' +
+                        '<span class="w-3 h-3 rounded-full bg-cyan-400"></span>' +
+                        '<span class="w-3 h-3 rounded-full bg-emerald-400"></span>' +
+                      '</div>' +
+                    '</div>' +
+                    '<div class="rounded-xl bg-slate-900/90 border border-slate-800 p-2.5">' +
+                      '<div class="flex justify-between text-[10px] text-slate-400 mb-1"><span>User Engagement Flow</span><span class="text-emerald-300 font-bold">+42% Clarity</span></div>' +
+                      '<svg viewBox="0 0 200 48" class="w-full h-10" fill="none">' +
+                        '<path d="M4 40 Q 45 36, 75 22 T 145 14 T 196 6" stroke="#22d3ee" stroke-width="2.5" stroke-linecap="round"/>' +
+                        '<path d="M4 44 Q 55 40, 95 30 T 196 20" stroke="#6366f1" stroke-width="1.8" stroke-dasharray="3 3"/>' +
+                      '</svg>' +
+                    '</div>' +
+                    '<div class="flex flex-wrap gap-1.5 text-[9px] font-semibold">' +
+                      '<span class="px-2 py-0.5 rounded bg-slate-800 text-slate-200">Wireframing</span>' +
+                      '<span class="px-2 py-0.5 rounded bg-slate-800 text-slate-200">Design System</span>' +
+                      '<span class="px-2 py-0.5 rounded bg-slate-800 text-slate-200">Responsive UI</span>' +
+                    '</div>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="text-[11px] text-slate-400 flex justify-between pt-2 border-t border-slate-800/80">' +
+                  '<span>Crafted by LancerGrid Design Department</span>' +
+                  '<span class="text-cyan-300 font-semibold">UI / UX Architecture</span>' +
+                '</div>' +
+              '</div>' +
+              '<div class="lg:col-span-5 flex flex-col justify-between gap-2.5">' + stepCards + '</div>' +
+            '</div>' +
+            '<div class="rounded-2xl bg-slate-900 border border-indigo-500/30 p-3 text-center">' +
+              '<span class="font-display font-bold text-xs sm:text-sm text-white">Intuitive Interfaces. Consistent Design Systems. Measurable User Satisfaction.</span>' +
+            '</div>' +
+          '</div>';
+        }
+      },
+
+      // 12. LANCERGRID OS — IN-PROGRESS ECOSYSTEM UPGRADE
+      {
+        num: "12",
+        part: "PART 04 — ACTIVE INTERNAL INITIATIVES",
+        title: "LANCERGRID OS (IN DEVELOPMENT)",
+        note: "Present LancerGrid OS honestly as an active internal R&D initiative currently being built to streamline and upgrade our own organizational operations—not a finished commercial product yet.",
+        takeaway: "In Active Development — Internal Operating System to Elevate Team & Client Operations.",
+        render: function () {
+          var focus = [
+            "Internal Workflow & Department Coordination",
+            "Unified Project & Task Tracking Architecture",
+            "Resource & Delivery Quality Monitoring",
+            "User Experience & Interface Prototyping",
+            "Iterative Testing & Continuous Improvement"
+          ];
+          var items = focus.map(function (f, i) {
+            return '<div class="flex items-center gap-3 rounded-xl bg-slate-950/80 border border-slate-800 p-3.5">' +
+              '<span class="w-7 h-7 rounded-lg bg-amber-500/20 text-amber-300 font-bold text-xs flex items-center justify-center">0' + (i + 1) + '</span>' +
+              '<span class="text-xs sm:text-sm font-semibold text-white">' + f + '</span>' +
+            '</div>';
+          }).join("");
+
+          return '<div class="flex-1 flex flex-col justify-between">' +
+            '<div class="flex flex-wrap items-start justify-between gap-3">' +
+              '<div>' +
+                '<span class="text-xs font-bold uppercase tracking-widest text-cyan-300">Slide 12 &bull; Ecosystem Improvement Initiative</span>' +
+                '<h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-1">LANCERGRID OS</h2>' +
+                '<p class="text-sm sm:text-base text-indigo-300 font-semibold mt-1">Building Our Internal Digital Operating System.</p>' +
+              '</div>' +
+              '<span class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-amber-500/15 text-amber-300 border border-amber-400/35">' +
+                'Work in Progress &bull; Ecosystem Upgrade' +
+              '</span>' +
+            '</div>' +
+            '<div class="grid grid-cols-1 lg:grid-cols-12 gap-5 my-5 items-center">' +
+              '<div class="lg:col-span-6 space-y-3">' +
+                '<p class="text-sm text-slate-300 leading-relaxed">' +
+                  'LancerGrid OS is an active internal initiative we are currently developing to enhance how our 18 specialized departments collaborate, manage projects, and standardize delivery quality.' +
+                '</p>' +
+                '<p class="text-sm text-slate-300 leading-relaxed">' +
+                  'Rather than treating it as a finished off-the-shelf product today, we are building and refining it step-by-step to strengthen our internal ecosystem first.' +
+                '</p>' +
+                '<div class="rounded-2xl bg-slate-900/90 border border-amber-400/25 p-4 text-xs text-amber-200/90">' +
+                  'Current Stage: Active Architecture, UI/UX Prototyping &amp; Internal System Improvement.' +
+                '</div>' +
+              '</div>' +
+              '<div class="lg:col-span-6 rounded-3xl bg-slate-900/80 border border-indigo-500/25 p-5">' +
+                '<h3 class="text-xs font-bold uppercase tracking-wider text-cyan-300 mb-3">What We Are Currently Building</h3>' +
+                '<div class="space-y-2.5">' + items + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="text-xs text-slate-400 flex justify-between border-t border-slate-800/80 pt-3">' +
+              '<span>Continuous Organizational Development</span>' +
+              '<span class="text-amber-300">In Active Progress &bull; Not Yet Released</span>' +
+            '</div>' +
+          '</div>';
+        }
+      },
+
+      // 13. LANCERGRID WHATSAPP AI ASSISTANT — IN-PROGRESS ECOSYSTEM UPGRADE
+      {
+        num: "13",
+        part: "PART 04 — ACTIVE INTERNAL INITIATIVES",
+        title: "LANCERGRID WHATSAPP AI ASSISTANT (IN DEVELOPMENT)",
+        note: "Present the WhatsApp AI Assistant honestly as an active R&D and integration initiative we are currently building to upgrade client onboarding and response speed.",
+        takeaway: "Work in Progress — Enhancing Client Communication & Lead Onboarding Through AI.",
+        render: function () {
+          var caps = [
+            "Arabic & English Inquiry Support",
+            "Automated Service Guidance",
+            "Structured Project Requirement Intake",
+            "Initial Scope & Budget Qualification",
+            "CRM & Database Lead Logging",
+            "Seamless Human Team Handover",
+            "Internal Operations Dashboard",
+            "Continuous Prompt & Flow Tuning"
+          ];
+          var stack = ["WhatsApp Cloud API", "Node.js", "Supabase", "React / Next.js", "Vercel"];
+          var capGrid = caps.map(function (c) {
+            return '<div class="rounded-xl bg-slate-950/80 border border-slate-800 px-3 py-2.5 text-xs text-slate-200 flex items-center gap-2">' +
+              '<span class="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0"></span>' +
+              '<span>' + c + '</span>' +
+            '</div>';
+          }).join("");
+          var stackPills = stack.map(function (s) {
+            return '<span class="px-3 py-1.5 rounded-xl bg-indigo-500/15 border border-indigo-400/30 text-indigo-200 text-xs font-bold">' + s + '</span>';
+          }).join("");
+
+          return '<div class="flex-1 flex flex-col justify-between">' +
+            '<div class="flex flex-wrap items-start justify-between gap-3">' +
+              '<div>' +
+                '<span class="text-xs font-bold uppercase tracking-widest text-cyan-300">Slide 13 &bull; Ecosystem Improvement Initiative</span>' +
+                '<h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white mt-1">LANCERGRID WHATSAPP AI ASSISTANT</h2>' +
+                '<p class="text-sm text-indigo-300 font-semibold mt-1">Upgrading Client Communication &amp; Project Intake.</p>' +
+              '</div>' +
+              '<span class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-amber-500/15 text-amber-300 border border-amber-400/35">' +
+                'Work in Progress &bull; Prototype &amp; Testing' +
+              '</span>' +
+            '</div>' +
+            '<div class="my-4">' +
+              '<p class="text-xs sm:text-sm text-slate-300 mb-3">' +
+                'We are actively developing and testing this AI assistant to upgrade our own communication workflow—helping prospective clients and partners explore services and submit project requirements faster before transitioning to our human specialists.' +
+              '</p>' +
+              '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">' + capGrid + '</div>' +
+            '</div>' +
+            '<div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-4 flex flex-wrap items-center justify-between gap-3">' +
+              '<span class="text-xs font-bold uppercase tracking-wider text-cyan-300">Target Architecture Stack</span>' +
+              '<div class="flex flex-wrap gap-2">' + stackPills + '</div>' +
+            '</div>' +
+          '</div>';
+        }
+      },
+
+      // 14. OUR TARGET MARKETS
+      {
+        num: "14",
+        part: "PART 05 — GROWTH & CORPORATE DEVELOPMENT",
+        title: "OUR TARGET MARKETS",
+        note: "Explain our dual B2B and B2C commercial model across Egypt and the Middle East.",
+        takeaway: "Serving Individuals. Empowering Businesses — Egypt & The Middle East.",
+        render: function () {
+          var b2b = [
+            "Startups",
+            "Small & Medium Enterprises",
+            "Established Companies",
+            "Educational Institutions",
+            "Organizations Seeking Digital Transformation",
+            "Entrepreneurs & Business Owners"
+          ];
+          var b2c = [
+            "Individuals with Digital Project Ideas",
+            "Freelancers",
+            "Content Creators",
+            "Personal Brands",
+            "Individuals Seeking Digital or Creative Services"
+          ];
+          var renderList = function (items, dotClass) {
+            return items.map(function (item) {
+              return '<li class="flex items-center gap-2.5 text-xs sm:text-sm text-slate-200">' +
+                '<span class="w-2 h-2 rounded-full ' + dotClass + ' shrink-0"></span>' +
+                '<span>' + item + '</span>' +
+              '</li>';
+            }).join("");
+          };
+
+          return '<div class="flex-1 flex flex-col justify-between">' +
+            '<div>' +
+              '<span class="text-xs font-bold uppercase tracking-widest text-cyan-300">Slide 14 &bull; Market Strategy</span>' +
+              '<h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-1">OUR TARGET MARKETS</h2>' +
+              '<p class="text-sm sm:text-base text-indigo-300 font-semibold mt-1">Serving Individuals. Empowering Businesses.</p>' +
+            '</div>' +
+            '<div class="grid grid-cols-1 md:grid-cols-2 gap-5 my-5">' +
+              '<div class="rounded-3xl bg-slate-900/85 border border-indigo-500/30 p-6">' +
+                '<div class="flex items-center justify-between mb-3">' +
+                  '<h3 class="font-display font-bold text-lg text-white">B2B &mdash; Business to Business</h3>' +
+                  '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-500/20 text-indigo-300">Enterprise &amp; Institutions</span>' +
+                '</div>' +
+                '<ul class="space-y-2.5">' + renderList(b2b, "bg-indigo-400") + '</ul>' +
+              '</div>' +
+              '<div class="rounded-3xl bg-slate-900/85 border border-cyan-500/30 p-6">' +
+                '<div class="flex items-center justify-between mb-3">' +
+                  '<h3 class="font-display font-bold text-lg text-white">B2C &mdash; Business to Consumer</h3>' +
+                  '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-cyan-500/20 text-cyan-300">Creators &amp; Innovators</span>' +
+                '</div>' +
+                '<ul class="space-y-2.5">' + renderList(b2c, "bg-cyan-400") + '</ul>' +
+              '</div>' +
+            '</div>' +
+            '<div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 flex items-center justify-between text-xs sm:text-sm">' +
+              '<span class="font-bold uppercase tracking-wider text-cyan-300">Geographical Focus</span>' +
+              '<span class="font-display font-bold text-white">Egypt &amp; The Middle East</span>' +
+            '</div>' +
+          '</div>';
+        }
+      },
+
+      // 15. OUR GROWTH ROADMAP
+      {
+        num: "15",
+        part: "PART 05 — GROWTH & CORPORATE DEVELOPMENT",
+        title: "OUR GROWTH ROADMAP",
+        note: "Present our 4-phase corporate growth trajectory from internal foundation to regional Middle East expansion.",
+        takeaway: "Building Today. Preparing for Tomorrow.",
+        render: function () {
+          var phases = [
+            {
+              num: "Phase 01",
+              title: "Foundation",
+              points: ["Strengthening internal operations.", "Defining organizational responsibilities.", "Standardizing service delivery.", "Developing the company portfolio."]
+            },
+            {
+              num: "Phase 02",
+              title: "Formalization",
+              points: ["Completing legal establishment.", "Developing corporate policies.", "Organizing financial and administrative operations.", "Establishing official business agreements."]
+            },
+            {
+              num: "Phase 03",
+              title: "Expansion",
+              points: ["Expanding client relationships.", "Strengthening market presence.", "Building strategic partnerships.", "Developing specialized teams."]
+            },
+            {
+              num: "Phase 04",
+              title: "Innovation & Regional Growth",
+              points: ["Developing proprietary products.", "Exploring new business opportunities.", "Expanding across the Middle East.", "Building long-term strategic relationships."]
+            }
+          ];
+          var cols = phases.map(function (ph) {
+            var lis = ph.points.map(function (pt) {
+              return '<li class="text-xs text-slate-300 flex items-start gap-2"><span class="text-cyan-400 font-bold">&bull;</span><span>' + pt + '</span></li>';
+            }).join("");
+            return '<div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-5 flex flex-col justify-between">' +
+              '<div>' +
+                '<span class="inline-block px-2.5 py-0.5 rounded-md bg-indigo-500/20 text-indigo-300 text-xs font-extrabold mb-2">' + ph.num + '</span>' +
+                '<h3 class="font-display font-bold text-base text-white mb-3">' + ph.title + '</h3>' +
+                '<ul class="space-y-2">' + lis + '</ul>' +
+              '</div>' +
+            '</div>';
+          }).join("");
+
+          return '<div class="flex-1 flex flex-col justify-between">' +
+            '<div>' +
+              '<span class="text-xs font-bold uppercase tracking-widest text-cyan-300">Slide 15 &bull; Strategic Execution</span>' +
+              '<h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-1">OUR GROWTH ROADMAP</h2>' +
+              '<p class="text-sm sm:text-base text-indigo-300 font-semibold mt-1">Building Today. Preparing for Tomorrow.</p>' +
+            '</div>' +
+            '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 my-5">' + cols + '</div>' +
+            '<div class="text-xs text-slate-400 text-center border-t border-slate-800/80 pt-3">' +
+              'Structured, sustainable, and scalable corporate progression.' +
+            '</div>' +
+          '</div>';
+        }
+      },
+
+      // 16. LEGAL ESTABLISHMENT & FORMALIZATION
+      {
+        num: "16",
+        part: "PART 05 — GROWTH & CORPORATE DEVELOPMENT",
+        title: "LEGAL ESTABLISHMENT & FORMALIZATION",
+        note: "Demonstrate institutional transparency and commitment to full compliance with Egyptian commercial, tax, and IP law.",
+        takeaway: "Building a legally compliant, professionally managed, and sustainable business.",
+        render: function () {
+          var steps = [
+            { num: "01", title: "Legal Structure", desc: "Determining the appropriate legal entity, ownership structure, and partner responsibilities." },
+            { num: "02", title: "Company Registration", desc: "Completing the required incorporation and registration procedures." },
+            { num: "03", title: "Tax & Financial Compliance", desc: "Establishing the required tax, accounting, and financial framework." },
+            { num: "04", title: "Contracts & Legal Protection", desc: "Preparing client agreements, partnership agreements, employment arrangements, and intellectual property protections." },
+            { num: "05", title: "Corporate Administration", desc: "Establishing internal policies, administrative procedures, and operational responsibilities." }
+          ];
+          var cards = steps.map(function (s) {
+            return '<div class="rounded-2xl bg-slate-900/85 border border-slate-800 p-4">' +
+              '<span class="text-xs font-black text-cyan-300">' + s.num + '</span>' +
+              '<h3 class="font-display font-bold text-sm sm:text-base text-white mt-1">' + s.title + '</h3>' +
+              '<p class="text-xs text-slate-300 mt-1.5 leading-relaxed">' + s.desc + '</p>' +
+            '</div>';
+          }).join("");
+
+          return '<div class="flex-1 flex flex-col justify-between">' +
+            '<div>' +
+              '<span class="text-xs font-bold uppercase tracking-widest text-cyan-300">Slide 16 &bull; Legal &amp; Regulatory Roadmap</span>' +
+              '<h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white mt-1">LEGAL ESTABLISHMENT &amp; FORMALIZATION</h2>' +
+              '<p class="text-sm text-indigo-300 font-semibold mt-1">From Business Initiative to Formal Corporate Entity</p>' +
+            '</div>' +
+            '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 my-4">' + cards + '</div>' +
+            '<div class="rounded-2xl bg-slate-900/95 border border-indigo-500/30 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">' +
+              '<span class="font-display font-bold text-xs sm:text-sm text-white">Our Objective: Building a legally compliant, professionally managed, and sustainable business.</span>' +
+              '<span class="text-[11px] text-slate-400 italic">*Completed in accordance with applicable Egyptian laws and professional legal &amp; accounting advice.</span>' +
+            '</div>' +
+          '</div>';
+        }
+      },
+
+      // 17. CORPORATE GOVERNANCE & OPERATIONS
+      {
+        num: "17",
+        part: "PART 05 — GROWTH & CORPORATE DEVELOPMENT",
+        title: "CORPORATE GOVERNANCE & OPERATIONS",
+        note: "Reassure enterprise partners that LancerGrid operates with clear internal controls across HR, Finance, PM, Legal, and QA.",
+        takeaway: "Building a Strong Organization from Within.",
+        render: function () {
+          var pillars = [
+            { title: "Organizational Management", desc: "Clear responsibilities, reporting structures, and departmental coordination." },
+            { title: "Human Resources", desc: "Team management, recruitment, performance evaluation, and professional development." },
+            { title: "Financial Management", desc: "Budget planning, accounting, financial reporting, and resource allocation." },
+            { title: "Project Management", desc: "Defined scopes, timelines, responsibilities, and delivery standards." },
+            { title: "Legal & Administrative Compliance", desc: "Contracts, documentation, internal policies, and regulatory requirements." },
+            { title: "Quality Management", desc: "Continuous monitoring and improvement of operational performance." }
+          ];
+          var cards = pillars.map(function (p, idx) {
+            return '<div class="rounded-2xl bg-slate-900/85 border border-slate-800 p-4">' +
+              '<div class="text-[11px] font-extrabold text-indigo-300 mb-1">PILLAR 0' + (idx + 1) + '</div>' +
+              '<h3 class="font-display font-bold text-base text-white">' + p.title + '</h3>' +
+              '<p class="text-xs text-slate-300 mt-1.5 leading-relaxed">' + p.desc + '</p>' +
+            '</div>';
+          }).join("");
+
+          return '<div class="flex-1 flex flex-col justify-between">' +
+            '<div>' +
+              '<span class="text-xs font-bold uppercase tracking-widest text-cyan-300">Slide 17 &bull; Operational Excellence</span>' +
+              '<h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-1">CORPORATE GOVERNANCE &amp; OPERATIONS</h2>' +
+              '<p class="text-sm sm:text-base text-indigo-300 font-semibold mt-1">Building a Strong Organization from Within</p>' +
+            '</div>' +
+            '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 my-5">' + cards + '</div>' +
+            '<div class="text-xs text-slate-400 text-center border-t border-slate-800/80 pt-3">' +
+              'Structured operational discipline supporting enterprise &amp; institutional partnerships.' +
+            '</div>' +
+          '</div>';
+        }
+      },
+
+      // 18. EMPOWERING UNIVERSITIES THROUGH TECHNOLOGY & CREATIVITY
+      {
+        num: "18",
+        part: "PART 06 — UNIVERSITY PARTNERSHIP",
+        title: "EMPOWERING UNIVERSITIES THROUGH TECHNOLOGY & CREATIVITY",
+        note: "Key slide for university deans, student affairs, and innovation hubs: detail our 5 concrete service pillars for higher education.",
+        takeaway: "Our Goal: Helping Educational Institutions Create Better Digital Experiences.",
+        render: function () {
+          var contributions = [
+            { title: "Digital Presence", items: ["Website and landing page development.", "Event and activity pages.", "Digital communication solutions."] },
+            { title: "Marketing & Communication", items: ["Social media management.", "Marketing campaigns.", "Creative content and promotional materials."] },
+            { title: "Media Production", items: ["Event photography.", "Video production and editing.", "Coverage of university events and activities."] },
+            { title: "Creative Services", items: ["Graphic design.", "Visual identity development.", "Posters, banners, presentations, and promotional materials."] },
+            { title: "Technology & Innovation", items: ["Digital tools and customized solutions.", "Business process improvement.", "Technology-oriented initiatives."] }
+          ];
+          var cards = contributions.map(function (c) {
+            var lis = c.items.map(function (it) {
+              return '<li class="text-xs text-slate-300 flex items-start gap-2"><span class="text-cyan-400 font-bold">&bull;</span><span>' + it + '</span></li>';
+            }).join("");
+            return '<div class="rounded-2xl bg-slate-900/90 border border-slate-800 hover:border-cyan-400/40 p-4 transition">' +
+              '<h3 class="font-display font-bold text-sm sm:text-base text-cyan-300 mb-2">' + c.title + '</h3>' +
+              '<ul class="space-y-1.5">' + lis + '</ul>' +
+            '</div>';
+          }).join("");
+
+          return '<div class="flex-1 flex flex-col justify-between">' +
+            '<div>' +
+              '<span class="text-xs font-bold uppercase tracking-widest text-cyan-300">Slide 18 &bull; Higher Education Ecosystem</span>' +
+              '<h2 class="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-white mt-1">EMPOWERING UNIVERSITIES THROUGH TECHNOLOGY &amp; CREATIVITY</h2>' +
+              '<p class="text-sm text-indigo-300 font-semibold mt-1">A Digital Partner for Educational Institutions</p>' +
+            '</div>' +
+            '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 my-4">' + cards + '</div>' +
+            '<div class="rounded-2xl bg-gradient-to-r from-indigo-950/90 to-cyan-950/70 border border-cyan-400/30 p-3.5 text-center">' +
+              '<span class="font-display font-bold text-xs sm:text-sm text-white">Our Goal: Helping Educational Institutions Create Better Digital Experiences.</span>' +
+            '</div>' +
+          '</div>';
+        }
+      },
+
+      // 19. A PARTNERSHIP THAT CREATES MUTUAL VALUE
+      {
+        num: "19",
+        part: "PART 06 — UNIVERSITY PARTNERSHIP",
+        title: "A PARTNERSHIP THAT CREATES MUTUAL VALUE",
+        note: "Present the win-win university collaboration framework and the 5-step Pilot-to-Scale rollout model.",
+        takeaway: "A Partnership Built on Shared Goals, Mutual Benefit, and Long-Term Value.",
+        render: function () {
+          var contribute = [
+            "Digital and creative services.",
+            "Media and event coverage.",
+            "Technology solutions.",
+            "Practical workshops and knowledge-sharing opportunities.",
+            "Opportunities for student participation and practical experience."
+          ];
+          var gain = [
+            "Access to emerging talent and skilled students.",
+            "Opportunities for joint projects and initiatives.",
+            "Academic and professional knowledge exchange.",
+            "Participation in university events and activities.",
+            "Opportunities to develop long-term institutional relationships.",
+            "A supportive environment for innovation and entrepreneurship."
+          ];
+          var model = [
+            "01. Identify Shared Objectives.",
+            "02. Define Areas of Cooperation.",
+            "03. Launch a Pilot Project.",
+            "04. Evaluate Performance and Results.",
+            "05. Expand Successful Initiatives."
+          ];
+
+          var renderBullets = function (arr, color) {
+            return arr.map(function (x) {
+              return '<li class="text-xs text-slate-200 flex items-start gap-2"><span class="' + color + ' font-bold">&bull;</span><span>' + x + '</span></li>';
+            }).join("");
+          };
+
+          var modelPills = model.map(function (m) {
+            return '<div class="rounded-xl bg-slate-950/90 border border-indigo-400/25 px-3 py-2 text-[11px] font-semibold text-indigo-200">' + m + '</div>';
+          }).join("");
+
+          return '<div class="flex-1 flex flex-col justify-between">' +
+            '<div>' +
+              '<span class="text-xs font-bold uppercase tracking-widest text-cyan-300">Slide 19 &bull; Win-Win Collaboration Model</span>' +
+              '<h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white mt-1">A PARTNERSHIP THAT CREATES MUTUAL VALUE</h2>' +
+              '<p class="text-sm text-indigo-300 font-semibold mt-0.5">Growing Together Through Collaboration</p>' +
+            '</div>' +
+            '<div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-4">' +
+              '<div class="rounded-2xl bg-slate-900/90 border border-cyan-500/30 p-4">' +
+                '<h3 class="font-display font-bold text-sm text-cyan-300 mb-2.5">What LancerGrid Can Contribute</h3>' +
+                '<ul class="space-y-1.5">' + renderBullets(contribute, "text-cyan-400") + '</ul>' +
+              '</div>' +
+              '<div class="rounded-2xl bg-slate-900/90 border border-indigo-500/30 p-4">' +
+                '<h3 class="font-display font-bold text-sm text-indigo-300 mb-2.5">What We Hope to Gain Through Collaboration</h3>' +
+                '<ul class="space-y-1.5">' + renderBullets(gain, "text-indigo-400") + '</ul>' +
+              '</div>' +
+            '</div>' +
+            '<div class="rounded-2xl bg-slate-900/95 border border-slate-800 p-3.5">' +
+              '<div class="text-[11px] font-bold uppercase tracking-wider text-cyan-300 mb-2">Proposed Collaboration Model</div>' +
+              '<div class="grid grid-cols-1 sm:grid-cols-5 gap-2">' + modelPills + '</div>' +
+            '</div>' +
+          '</div>';
+        }
+      },
+
+      // 20. CONTACT & LET'S BUILD WHAT'S NEXT
+      {
+        num: "20",
+        part: "PART 07 — CLOSING",
+        title: "CONTACT & LET'S BUILD WHAT'S NEXT",
+        note: "Leave this closing slide on screen during Q&A so university and corporate leaders can scan the QR code directly with their phones.",
+        takeaway: "LANCERGRID — THINK BEYOND. BUILD WHAT'S NEXT.",
+        render: function () {
+          var channels = [
+            { label: "Website", value: "lancergridportfolio-eight.vercel.app", href: PORTFOLIO_URL, copyVal: PORTFOLIO_URL },
+            { label: "Email", value: "lancergrid7@gmail.com", href: "mailto:lancergrid7@gmail.com", copyVal: "lancergrid7@gmail.com" },
+            { label: "WhatsApp", value: "01039051531", href: "https://wa.me/201039051531", copyVal: "01039051531" },
+            { label: "Facebook", value: "LancerGrid", href: "https://www.facebook.com/search/top?q=LancerGrid", copyVal: "LancerGrid" },
+            { label: "Instagram", value: "@lancergrid", href: "https://www.instagram.com/lancergrid", copyVal: "@lancergrid" },
+            { label: "Telegram", value: "01039051531", href: "https://t.me/+201039051531", copyVal: "01039051531" }
+          ];
+          var cards = channels.map(function (c) {
+            return '<div class="rounded-2xl bg-slate-900/90 border border-slate-800 hover:border-cyan-400/40 p-3.5 flex items-center justify-between gap-2 transition">' +
+              '<a href="' + c.href + '" target="_blank" rel="noopener noreferrer" class="min-w-0">' +
+                '<div class="text-[10px] font-bold uppercase tracking-wider text-cyan-300">' + c.label + '</div>' +
+                '<div class="text-xs sm:text-sm font-semibold text-white truncate mt-0.5">' + c.value + ' &nearr;</div>' +
+              '</a>' +
+              '<button type="button" onclick="copyToClipboard(\'' + c.copyVal + '\', \'' + c.label + '\')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-indigo-600/40 text-[11px] font-semibold text-slate-200 border border-slate-700 shrink-0 transition">' +
+                'Copy' +
+              '</button>' +
+            '</div>';
+          }).join("");
+
+          var qrImgUrl = "https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=1&color=0f172a&bgcolor=ffffff&data=" + encodeURIComponent(LINKTREE_URL);
+
+          return '<div class="flex-1 flex flex-col justify-between">' +
+            '<div>' +
+              '<span class="text-xs font-bold uppercase tracking-widest text-cyan-300">Slide 20 &bull; Executive Closing</span>' +
+              '<h2 class="font-display font-black text-3xl sm:text-5xl text-white mt-1">LANCERGRID</h2>' +
+              '<p class="font-display font-bold text-base sm:text-xl text-cyan-300 mt-1">THINK BEYOND. BUILD WHAT\'S NEXT.</p>' +
+            '</div>' +
+            '<div class="grid grid-cols-1 lg:grid-cols-12 gap-5 my-4 items-center">' +
+              '<div class="lg:col-span-8 space-y-3">' +
+                '<p class="text-xs sm:text-sm text-slate-300 leading-relaxed">' +
+                  'We believe that every great achievement begins with an idea, but its real value comes from the ability to build it. Let\'s turn possibilities into opportunities and ideas into meaningful solutions.' +
+                '</p>' +
+                '<div class="text-xs font-bold uppercase tracking-wider text-indigo-300">Direct Channels</div>' +
+                '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">' + cards + '</div>' +
+              '</div>' +
+              '<div class="lg:col-span-4 flex justify-center">' +
+                '<div class="w-full max-w-[260px] rounded-3xl bg-gradient-to-b from-indigo-950/90 via-slate-900 to-obsidian border border-cyan-400/40 p-5 text-center shadow-glow-cyan">' +
+                  '<div class="text-[11px] font-extrabold uppercase tracking-widest text-cyan-300 mb-3">Scan to Connect</div>' +
+                  '<div class="mx-auto w-48 h-48 rounded-2xl bg-white p-3.5 shadow-xl flex items-center justify-center">' +
+                    '<div id="lancergridQrBox" class="w-full h-full flex items-center justify-center"></div>' +
+                    '<img id="lancergridQrFallbackImg" src="' + qrImgUrl + '" alt="LancerGrid Official Links QR Code" class="hidden w-full h-full object-contain" />' +
+                  '</div>' +
+                  '<a href="' + LINKTREE_URL + '" target="_blank" rel="noopener noreferrer" class="inline-block mt-3 text-xs font-bold text-white hover:text-cyan-300 transition">' +
+                    'All Official Links &nearr;' +
+                  '</a>' +
+                  '<p class="text-[10px] text-slate-400 mt-1">Point your camera to open our digital hub</p>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="rounded-2xl bg-gradient-to-r from-indigo-600/25 via-slate-900 to-cyan-500/25 border border-indigo-400/35 p-3.5 flex flex-wrap items-center justify-between gap-2">' +
+              '<span class="font-display font-extrabold text-xs sm:text-sm text-white">LANCERGRID &mdash; THINK BEYOND. BUILD WHAT\'S NEXT.</span>' +
+              '<a href="' + PORTFOLIO_URL + '" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-cyan-300 hover:underline">https://lancergridportfolio-eight.vercel.app/</a>' +
+            '</div>' +
+          '</div>';
+        }
+      }
+    ];
+
+    slides.forEach(function (s, idx) {
+      s.num = idx + 1 < 10 ? "0" + (idx + 1) : String(idx + 1);
+    });
+
+    function renderSlide(index) {
+      var slide = slides[index];
+      var stage = document.getElementById("slideStage");
+      var content = document.getElementById("slideContent");
+      var numDisplay = document.getElementById("slideNumberDisplay");
+      var totalDisplay = document.getElementById("totalSlidesDisplay");
+      var drawerTitle = document.getElementById("drawerDeckTitle");
+      var partBadge = document.getElementById("currentPartBadge");
+      var progressBar = document.getElementById("progressBar");
+      var prevBtn = document.getElementById("prevSlideBtn");
+      var nextBtn = document.getElementById("nextSlideBtn");
+      var noteText = document.getElementById("speakerNoteText");
+      var takeawayText = document.getElementById("speakerTakeawayText");
+
+      if (!slide || !stage || !content) return;
+
+      stage.classList.remove("slide-enter");
+      void stage.offsetWidth;
+      stage.classList.add("slide-enter");
+
+      content.innerHTML = slide.render();
+      if (numDisplay) numDisplay.textContent = slide.num;
+      if (totalDisplay) totalDisplay.textContent = slides.length;
+      if (drawerTitle) drawerTitle.textContent = slides.length + "-Slide Deck Index";
+      if (partBadge) partBadge.textContent = slide.part;
+      if (progressBar) progressBar.style.width = (((index + 1) / slides.length) * 100).toFixed(2) + "%";
+
+      if (prevBtn) prevBtn.disabled = index === 0;
+      if (nextBtn) nextBtn.disabled = index === slides.length - 1;
+
+      if (noteText) noteText.textContent = slide.note;
+      if (takeawayText) takeawayText.textContent = slide.takeaway;
+
+      // Render high-contrast scannable QR code on the closing slide
+      var qrBox = document.getElementById("lancergridQrBox");
+      var qrFallback = document.getElementById("lancergridQrFallbackImg");
+      if (qrBox) {
+        qrBox.innerHTML = "";
+        try {
+          if (typeof window.QRCode === "function") {
+            new window.QRCode(qrBox, {
+              text: LINKTREE_URL,
+              width: 164,
+              height: 164,
+              colorDark: "#070913",
+              colorLight: "#ffffff",
+              correctLevel: window.QRCode.CorrectLevel.H
+            });
+          } else if (qrFallback) {
+            qrFallback.classList.remove("hidden");
+          }
+        } catch (qrErr) {
+          if (qrFallback) qrFallback.classList.remove("hidden");
+        }
+      }
+
+      updatePartQuickNav(index);
+    }
+
+    function buildPartQuickNav() {
+      var container = document.getElementById("partQuickNav");
+      if (!container) return;
+      container.innerHTML = partsMeta.map(function (p) {
+        return '<button type="button" onclick="goToSlide(' + p.start + ')" data-part-start="' + p.start + '" class="part-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-900/90 hover:bg-slate-800 text-slate-400 border border-slate-800 transition">' +
+          p.label +
+        '</button>';
+      }).join("");
+    }
+
+    function updatePartQuickNav(slideIdx) {
+      var activeStart = 0;
+      for (var i = 0; i < partsMeta.length; i++) {
+        if (slideIdx >= partsMeta[i].start) {
+          activeStart = partsMeta[i].start;
+        }
+      }
+      var pills = document.querySelectorAll(".part-pill");
+      pills.forEach(function (btn) {
+        if (Number(btn.getAttribute("data-part-start")) === activeStart) {
+          btn.classList.remove("text-slate-400", "border-slate-800");
+          btn.classList.add("text-cyan-300", "border-cyan-400/50", "bg-indigo-950/70");
+        } else {
+          btn.classList.add("text-slate-400", "border-slate-800");
+          btn.classList.remove("text-cyan-300", "border-cyan-400/50", "bg-indigo-950/70");
+        }
+      });
+    }
+
+    function buildSlideIndex() {
+      var listEl = document.getElementById("slideIndexList");
+      if (!listEl) return;
+      var grouped = {};
+      slides.forEach(function (s, idx) {
+        if (!grouped[s.part]) grouped[s.part] = [];
+        grouped[s.part].push({ slide: s, idx: idx });
+      });
+
+      listEl.innerHTML = Object.keys(grouped).map(function (partName) {
+        var buttons = grouped[partName].map(function (entry) {
+          var isCurrent = entry.idx === currentSlideIndex;
+          var activeCls = isCurrent
+            ? "bg-indigo-600/25 border-cyan-400/60 text-white"
+            : "bg-slate-900/80 border-slate-800 text-slate-300 hover:border-slate-700";
+          return '<button type="button" onclick="goToSlide(' + entry.idx + ')" class="w-full text-left px-3 py-2.5 rounded-xl border text-xs flex items-center justify-between gap-2 transition ' + activeCls + '">' +
+            '<span class="font-semibold truncate"><span class="text-cyan-300 font-mono mr-2">' + entry.slide.num + '</span>' + entry.slide.title + '</span>' +
+            (isCurrent ? '<span class="text-[10px] uppercase font-bold text-cyan-300 shrink-0">Current</span>' : '') +
+          '</button>';
+        }).join("");
+
+        return '<div>' +
+          '<div class="text-[11px] font-bold uppercase tracking-wider text-indigo-300 mb-2">' + partName + '</div>' +
+          '<div class="space-y-1.5">' + buttons + '</div>' +
+        '</div>';
+      }).join("");
+    }
+
+    document.addEventListener("keydown", function (e) {
+      if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+      if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
+        e.preventDefault();
+        prevSlide();
+      } else if (e.key === "Home") {
+        e.preventDefault();
+        goToSlide(0);
+      } else if (e.key === "End") {
+        e.preventDefault();
+        goToSlide(slides.length - 1);
+      } else if (e.key === "n" || e.key === "N") {
+        toggleNotesPanel();
+      } else if (e.key === "Escape") {
+        toggleSlideDrawer(false);
+      }
+    });
+
+    (function () {
+      var touchStartX = 0;
+      var stageEl = document.getElementById("slideStage");
+      if (!stageEl) return;
+      stageEl.addEventListener("touchstart", function (e) {
+        if (e.changedTouches && e.changedTouches.length) {
+          touchStartX = e.changedTouches[0].screenX;
+        }
+      }, { passive: true });
+      stageEl.addEventListener("touchend", function (e) {
+        if (e.changedTouches && e.changedTouches.length) {
+          var diff = e.changedTouches[0].screenX - touchStartX;
+          if (Math.abs(diff) > 55) {
+            if (diff < 0) nextSlide();
+            else prevSlide();
+          }
+        }
+      }, { passive: true });
+    })();
+
+    buildPartQuickNav();
+    renderSlide(0);
+  </script>
+</body>
+</html>
